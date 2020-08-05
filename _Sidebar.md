@@ -6,7 +6,7 @@
     * [Complex Number](ComplexNumber)
     * [Interpreted Assembly](InterpretedAssembly)
     * [Interpreted Port](InterpretedPort)
-    * [Electric Assembly](ElectricAseembly)
+    * [Electric Assembly](ElectricAssembly)
     * [Electric Port](Electric-Port)
     * [Electric Node (Bus)](Electric-Node)
     * [Inverter & Rectifier Map](InverterRectifierMap)
