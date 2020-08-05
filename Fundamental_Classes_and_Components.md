@@ -11,6 +11,7 @@ The following is a list of fundamental classes and components that are included 
 * [Electric Node (Bus)](Enode)
   * The `Enode` class is used as a bus or electrical node that may connect to an arbitrary number of components. The `Enode` is required when a component must connect to more than one components.
 
+* [Electric Assembly](ElectricAssembly)
 * [Inverter & Rectifier Map](InverterRectifierMap)
 * [Motor & GeneratorMap](MotorGeneratorMap)
 * [EThermal Mass](EThermalMass)
