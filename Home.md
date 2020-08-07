@@ -33,21 +33,40 @@ Most power transmission components presently do not contain NPSS solver independ
 
 ## Connecting Power Components
 
-Once model components have been defined, a user may connect them to each other using the `linkPortsI()` function. This works almost identically to the NPSS `linkPorts()` for fluid and other standard NPSS connections. All Power System Library electrical components will contain at ljeast one electric port (input or output) to connect to.
+Once model components have been defined, a user may connect them to each other using the `linkPortsI()` function. This works almost identically to the NPSS `linkPorts()` for fluid and other standard NPSS connections. All Power System Library electrical components will contain at least one electric port (input or output) to connect to.
 
-Consider a [Battery](Battery) object B1 with [ElectricPort](ElectricPort) EP_O and [Cable](Cable) object C1 with ElectricPort EP_I. We may simply connect these components using linkPortsI like so:
+### Example
 
-```
+Consider a [Source](Source) object S1 with [ElectricPort](ElectricPort) EP_O and [Cable](Cable) object C1 with ElectricPort EP_I. We may simply connect these components using linkPortsI like so:
+
+```C++
 linkPortsI(B1.EP_O, C1.EP_I);
 ```
 
-If a component is required to connect to more than one component, the [Electric Node](Enode) (Bus) component must be used.
+> NOTE: If a component is required to connect to more than one component, the [Enode](Enode) (Bus) component must be used.
 
 ## Electric Power Types
 
 The Power System Library is capable of modeling networks with both Direct Current (DC) or Alternating Current (AC) electric **power types**. The [ElectricPort](ElectricPort) class defines an NPSS `Option` variable named `ElectricPowerType` which currently allows four values: `UNDEF`, `DC`, `AC1`, and `AC3`. The default power type value for nearly all ports is typically `UNDEF` which when run will throw an error. Therefore, before a model is fully functional, it must have all its respective component's port power types explicitly defined. Some components such as electric sources or power converters will have already defined their port power types and do not require defining (in fact changing these could result in error). After setting the power type option, the NPSS solver will run the correct component calculations corresponding to that power type.
 
 To omit the tedious task of defining the port power types of an entire network or assembly of networks, **the `findSourcesAndPropagate()` was created to automate this process**. **This function is included the [ElectricPort](ElectricPort) class and may be called after a network is fully connected with `linkPortI()`.** This will proceed to set all port power types to their correct values provided the network is properly connected. All that is required is for the user to define port power types for electric power sources and power converter components which allow for more than one power type (currently only [Source](Source) types).
+
+### Example
+
+A simple example of how to define a power type for a component may be found in the `baseline_all_elec.mdl` model file:
+
+
+```C++
+  Source Source {
+    /* sets all ElectricPowerType options within the component to DC */
+    setOption("ElectricPowerType", "DC");
+
+    /* component attributes */
+    Vreal  = 1000; // real voltage      [volts]
+    Vimag  = 0;    // imaginary voltage [volts]
+    effDes = 0.99; // design efficiency [99 %]
+  }
+```
 
 ## Power Blocks in Assemblies
 
