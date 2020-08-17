@@ -12,11 +12,11 @@ Consider the diagram below where two [Source](Source) components , `S1` & `S2`, 
 
 ```
  Branch 1
- Src (S1) -> Cbl (C1) ->|
-                        |   Branch 3
-              Node (E1) |-> Cbl (C3) -> CPL (L1)  
- Branch 2               |
- Src (S2) -> Cbl (C2) ->|
+ Source (S1) -> Cable (C1) ->|
+                             | Branch 3
+                  Enode (E1) |-> Cable (C3) -> ConstantPowerLoad (CPL)
+ Branch 2                    |
+ Source (S2) -> Cable (C2) ->|
 ```
 
 Because the model requires multiple source (nodal) components to be connected to the constant power load, the `Enode` `E1` is used as a bus to connect all three branches together via cables (`C1`, `C2`, `C3`).
@@ -51,6 +51,8 @@ linkPortI("C3.EP_O", "CPL.EP_I");
 findSourcesAndPropagate();
 ```
 
-## Functionality
+## Implementation
 
-TODO
+The source code for the `Enode` class may be found in the `Enode.int` file. The `Enode` class contains `real` variables for voltage (`VrealRMS` & `VimagRMS`) and a `ComplexNumber` variable for current (`Inet`). The class defines an array of `string` variables named `ElectricPorts[]` which contains string pointers for each electric port defined within the component (these are automatically appended to the array by the `postcreate()` function).
+
+As discussed in [Home](Home), the NPSS solver drives voltage independents within nodes to balance currents and preserve Kirchoff's Current Law (KCL). In the `Enode` class, the voltage independents are `ind_Vreal` and `ind_Vimag` which both correspond to the `real` voltage variables described above. The dependent variables are `dep_Ireal` and `dep_Iimag` which correspond to the real and imaginary parts of `Inet` and are equated to 0. Before an iteration begins, the `prePass()` function is called, pushing the voltage and frequency values to each of the node's ports. During an iteration, the `calculate()` function will be called, adding all the input currents and subtracting all the output currents to `Inet`. Once this is done, the solver will observe the error between the summed current values to 0, and change the voltage independents accordingly.

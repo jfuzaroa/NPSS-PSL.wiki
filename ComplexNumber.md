@@ -6,6 +6,6 @@ The `ComplexNumber` class implements complex numbers into the NPSS Power System 
 
 The complex number class is used by many of the NPSS Power System Library (though most importantly `ElectricPort`) components to represent their current, voltage, and electric power values. **Components which perturb an electrical variable such as voltage or current *do not* utilize `ComplexNumber` for those variables because the NPSS solver requires these variables to be of built-in type `real`.**
 
-## Functionality (How It Works)
+## Implementation
 
 The `ComplexNumber` class is currently implemented in the `ComplexNumber.int` file.
