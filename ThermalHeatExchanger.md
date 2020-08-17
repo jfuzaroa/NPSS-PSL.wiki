@@ -1,4 +1,4 @@
-# ThermalHeatExchanger
+# Thermal Heat Exchanger
 
 The `ThermalHeatExchanger` models thermal energy transfer between two parallel streams using either an effectiveness or heat flow.  Pressure losses may be applied to each stream.
 

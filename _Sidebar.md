@@ -4,15 +4,16 @@
 2. [Library Structure](Library_Structure)
 3. [Fundamental Classes and Components](Fundamental_Classes_and_Components)
     * [Electric Port](ElectricPort)
-    * [Complex Number](ComplexNumber)
     * [Electric Node (Bus)](Enode)
-    * [Electric Assembly](ElectricAssembly)
+    * [Complex Number](ComplexNumber)
     * [Inverter & Rectifier Map](InverterRectifierMap)
     * [Motor & Generator Map](MotorGeneratorMap)
-    * [EThermal Mass](EThermalMass)
-    * [Interpreted Assembly](InterpretedAssembly)
-    * [Interpreted Port](InterpretedPort)
-4. [Modeling Components](Modeling-Components)
+    * [E-Thermal Mass](EThermalMass)
+    * Interpreted Port
+    * Electric Element
+    * Electric Assembly
+    * Interpreted Assembly
+4. [Modeling Components](Modeling_Components)
     * [Aero Cable](AeroCable)
     * [Basic Load](BasicLoad)
     * [Breaker](Breaker)

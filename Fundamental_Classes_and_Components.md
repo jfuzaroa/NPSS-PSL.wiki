@@ -13,7 +13,7 @@ The following is a list of fundamental classes and components that are included 
 
 * [Inverter & Rectifier Map](InverterRectifierMap)
 * [Motor & GeneratorMap](MotorGeneratorMap)
-* [EThermal Mass](EThermalMass)
+* [E-Thermal Mass](EThermalMass)
 
 * Interpreted Port
   * The `InterpretedPort.int` file is a collection of functions required by Power System Library models to apply `ElectricPort` connections by use of the `linkPortsI()` function. This file must be imported to use the electric port.

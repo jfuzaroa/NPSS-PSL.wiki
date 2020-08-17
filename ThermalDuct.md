@@ -1,11 +1,10 @@
-# ThermalDuct
+# Thermal Duct
 
-The `ThermalDuct` element performs a simple adiabatic pressure loss calculation.  The pressure loss is calculated by the `S_dP` socket (or input by the
-user if this socket is empty).  The duct maintains a constant enthalpy while the pressure loss is applied.
+The `ThermalDuct` element performs a simple adiabatic pressure loss calculation.  The pressure loss is calculated by the `S_dP` socket (or input by the user if this socket is empty).  The duct maintains a constant enthalpy while the pressure loss is applied.
 
 ## Usage
 
-- The duct element calculates an pressure drop.
+- The duct element calculates a pressure drop.
 
 - The pressure drop can either be input or calculated from a subelement.
 

@@ -1,4 +1,4 @@
-# ThermalTank
+# Thermal Tank
 
 The `ThermalTank` element estimates the performance of a simple tank. This tank contains a mass and temperature state during transient operation. For steady-state operation temperature is passed through and mass is kept constant. The pressure loss is calculated by the `S_dP` socket (or input by the user if this socket is empty).
 
